@@ -27,7 +27,10 @@ function setup(t, source, files = { [gecko]: declarations }, options = {}) {
   const file = options.allowJs ? 'example.js' : 'example.ts';
   const sources = { [file]: source, ...files };
   const service = ts.createLanguageService({
-    ...ts.sys,
+    useCaseSensitiveFileNames: () => ts.sys.useCaseSensitiveFileNames,
+    getCurrentDirectory: ts.sys.getCurrentDirectory,
+    fileExists: ts.sys.fileExists,
+    readFile: ts.sys.readFile,
     getCompilationSettings: () => ({ noLib: true, ...options }),
     getScriptFileNames: () => Object.keys(sources),
     getScriptVersion: () => '1',
