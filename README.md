@@ -1,5 +1,7 @@
 # MDN Hover Links
 
+[![CI](https://github.com/farmisen/typescript-plugin-mdn-hover-links/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/farmisen/typescript-plugin-mdn-hover-links/actions/workflows/ci.yml)
+
 An independent TypeScript language-service plugin that adds MDN reference
 links to JavaScript and TypeScript hovers for recognized Web APIs.
 
@@ -21,12 +23,14 @@ index entry unchanged.
 
 ## Development
 
-Run `npm ci`, `npm run typecheck`, and `npm test` to check the plugin and
-compare wrapped hovers and diagnostics with the TypeScript language service.
+With Node 24, run `npm ci`, `npm run typecheck`, and `npm test` to compare
+wrapped hovers and diagnostics with the TypeScript language service.
 TypeScript is a development dependency only. The editor supplies it at runtime.
 
-Run `npm pack` to build an installable tarball. The CommonJS entry point
-exports the tsserver plugin initializer directly.
+Run `bash tools/pack-and-check.sh .` to build and verify the tarball as CI
+does. The script installs it offline in a temporary directory, checks the
+version, MDN index, and editor guide, then exercises the installed hover wrapper.
+It prints the tarball filename and leaves the archive in the chosen directory.
 
 ## Refresh the MDN index
 
