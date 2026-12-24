@@ -8,7 +8,8 @@
   "files": [
     "index.js",
     "data/mdn-index.json",
-    "resolve.js"
+    "resolve.js",
+    "docs/editors.md"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
