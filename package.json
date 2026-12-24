@@ -6,11 +6,13 @@
   "type": "commonjs",
   "main": "index.js",
   "files": [
-    "index.js"
+    "index.js",
+    "data/mdn-index.json"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "test": "node --test"
+    "test": "node --test",
+    "generate:index": "node tools/generate-index.js"
   },
   "devDependencies": {
     "typescript": "6.0.3"

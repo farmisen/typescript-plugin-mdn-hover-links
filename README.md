@@ -12,8 +12,8 @@ in the same TypeScript server.
 
 ## Development
 
-The current plugin passes through TypeScript hovers unchanged. MDN link
-matching and the offline URL index are planned separately.
+The plugin bundles an offline MDN URL index. Hovers still pass through
+unchanged until the matching logic is implemented.
 
 Run `npm ci`, `npm run typecheck`, and `npm test` to check the plugin and
 compare wrapped hovers and diagnostics with the TypeScript language service.
@@ -21,3 +21,25 @@ TypeScript is a development dependency only. The editor supplies it at runtime.
 
 Run `npm pack` to build an installable tarball. The CommonJS entry point
 exports the tsserver plugin initializer directly.
+
+## Refresh the MDN index
+
+The package includes `data/mdn-index.json` generated from the `api` section of
+[MDN Browser Compatibility Data](https://github.com/mdn/browser-compat-data)
+([CC0-1.0](https://github.com/mdn/browser-compat-data/blob/main/LICENSE)).
+Normal installs, tests, and packaging use the checked-in file. The generator
+and its offline archive tests require `tar`.
+
+Run `npm run generate:index` with Node 24 and `tar` to download and verify the
+pinned npm archive. To regenerate offline, pass a previously downloaded copy
+with `npm run generate:index -- /path/to/archive.tgz`. For a refresh, check
+`npm view @mdn/browser-compat-data@<version> dist.integrity license`, update
+the version and integrity in `tools/generate-index.js`, regenerate, review the
+diff, and run `npm test`.
+
+The `urls` map uses `Clipboard` for an interface, `Clipboard#readText` for an
+instance member, and `Notification.maxActions` for a static member. Only
+explicit HTTPS MDN Web API URLs are retained, including their fragments.
+The generator skips constructors, event pages, symbol keys, known behavior
+entries, and nested compatibility details. It checks the archive checksum,
+package identity, version, and CC0 license before replacing the index.
