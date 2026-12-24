@@ -2,6 +2,7 @@
   "compilerOptions": {
     "allowJs": true,
     "checkJs": true,
+    "resolveJsonModule": true,
     "strict": true,
     "target": "es2022",
     "module": "node16"
