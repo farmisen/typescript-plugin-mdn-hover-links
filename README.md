@@ -1,6 +1,6 @@
 # MDN Hover Links
 
-An independent TypeScript language-service plugin designed to add MDN reference
+An independent TypeScript language-service plugin that adds MDN reference
 links to JavaScript and TypeScript hovers for recognized Web APIs.
 
 The plan covers standalone use in Zed and VS Code, as well as running alongside
@@ -10,10 +10,16 @@ in the same TypeScript server.
 - [Project specification](docs/mdn-hover-links-spec.md)
 - [GitHub Issues](https://github.com/farmisen/typescript-plugin-mdn-hover-links/issues)
 
-## Development
+For example, hovering Gecko’s `Clipboard.readText()` adds
+[View on MDN](https://developer.mozilla.org/docs/Web/API/Clipboard/readText).
+The plugin uses the bundled index offline. It keeps existing links and skips
+adding a link when the hover already references the same MDN page, including
+a localized version. Gecko overloads can share a WebIDL marker within the
+same declaration scope.
+It leaves local symbols, conflicting declarations, and APIs without an exact
+index entry unchanged.
 
-The plugin bundles an offline MDN URL index. Hovers still pass through
-unchanged until the matching logic is implemented.
+## Development
 
 Run `npm ci`, `npm run typecheck`, and `npm test` to check the plugin and
 compare wrapped hovers and diagnostics with the TypeScript language service.
