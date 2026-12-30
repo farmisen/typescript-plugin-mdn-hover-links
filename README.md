@@ -10,6 +10,7 @@ alongside [Gecko Hover Docs](https://github.com/farmisen/typescript-plugin-gecko
 in the same TypeScript server.
 
 - [Project specification](docs/mdn-hover-links-spec.md)
+- [Maintainer release guide](https://github.com/farmisen/typescript-plugin-mdn-hover-links/blob/main/docs/releasing.md)
 - [GitHub Issues](https://github.com/farmisen/typescript-plugin-mdn-hover-links/issues)
 
 For example, hovering Gecko’s `Clipboard.readText()` adds
